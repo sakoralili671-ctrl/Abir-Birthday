@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3, #a18cd1);
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 55px 20px;
+}
+
+.heart {
+  font-size: 65px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.25); }
+}
+
+h1 {
+  font-size: 32px;
+  margin: 20px 0;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+button {
+  background: white;
+  color: #ff4081;
+  border: none;
+  padding: 16px 28px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 30px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #0003;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+#surprise {
+  display: none;
+  margin-top: 35px;
+  padding: 25px;
+  background: #ffffff30;
+  border: 1px solid #ffffff70;
+  border-radius: 25px;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cake {
+  font-size: 85px;
+  margin: 20px;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  font-size: 25px;
+  animation: float 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+footer {
+  margin-top: 50px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="heart">❤️</div>
+
+  <h1>Happy Birthday! 🎂</h1>
+
+  <p>
+    Today is a very special day! 🥰<br>
+    Someone special deserves all the happiness.
+  </p>
+
+  <button onclick="openSurprise()">
+    🎁 Open Your Surprise
+  </button>
+
+  <div id="surprise">
+
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday! 🎉</h1>
+
+    <p>
+      May your life be filled with love,<br>
+      happiness and endless smiles. ❤️
+      <br><br>
+      You are truly special! 🌹
+      <br><br>
+      Stay happy, keep smiling! 💖
+    </p>
+
+    <div style="font-size:45px; margin-top:20px;">
+      🎈 🎁 💐 ❤️
+    </div>
+
+  </div>
+
+  <footer>
+    Made with ❤️ Just for You
+  </footer>
+
+</div>
+
+<script>
+function openSurprise() {
+  document.getElementById("surprise").style.display = "block";
+  document.querySelector("button").style.display = "none";
+
+  for (let i = 0; i < 35; i++) {
+    let item = document.createElement("div");
+    item.className = "floating";
+    item.innerHTML = ["❤️","💖","🎉","✨","🌹","🎊"][Math.floor(Math.random()*6)];
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.animationDuration = (3 + Math.random()*5) + "s";
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 8000);
+  }
+}
+</script>
+
+</body>
+</html>
